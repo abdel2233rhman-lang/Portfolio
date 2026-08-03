@@ -1,0 +1,931 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Abdelrhman Mohamed Ali — Full Stack PHP Developer</title>
+  <meta name="description" content="Full Stack PHP Developer building modern web applications with premium user experiences." />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Syne:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Bootstrap Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+
+  <!-- Swiper CSS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+
+  <!-- Main CSS -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- SVG gradient defs -->
+  <svg width="0" height="0" style="position:absolute">
+    <defs>
+      <linearGradient id="grad1" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#3b82f6" />
+        <stop offset="100%" stop-color="#06b6d4" />
+      </linearGradient>
+    </defs>
+  </svg>
+
+  <!-- ═══════════════════════════════ CURSOR ═══════════════════════════════ -->
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-follower" id="cursorFollower"></div>
+
+  <!-- ═══════════════════════════════ LOADER ═══════════════════════════════ -->
+  <div class="loader" id="loader">
+    <div class="loader-inner">
+      <div class="loader-logo">
+        <span class="loader-logo-letter" data-letter="A">A</span>
+        <span class="loader-logo-dot"></span>
+      </div>
+      <div class="loader-bar-wrap">
+        <div class="loader-bar" id="loaderBar"></div>
+      </div>
+      <div class="loader-percent" id="loaderPercent">0%</div>
+      <div class="loader-text">Loading Experience</div>
+    </div>
+    <div class="loader-overlay" id="loaderOverlay"></div>
+  </div>
+
+  <!-- ═══════════════════════════════ NAV ═══════════════════════════════ -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="#hero" class="nav-logo" data-magnetic>
+        <span class="logo-bracket">&lt;</span>ARM<span class="logo-bracket">/&gt;</span>
+      </a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#about" class="nav-link" data-magnetic>About</a></li>
+        <li><a href="#skills" class="nav-link" data-magnetic>Skills</a></li>
+        <li><a href="#projects" class="nav-link" data-magnetic>Projects</a></li>
+        <li><a href="#services" class="nav-link" data-magnetic>Services</a></li>
+        <li><a href="#contact" class="nav-link" data-magnetic>Contact</a></li>
+      </ul>
+      <a href="#contact" class="nav-cta btn-magnetic" data-magnetic>
+        <span>Hire Me</span>
+        <div class="btn-bg"></div>
+      </a>
+      <button class="hamburger" id="hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Mobile Menu -->
+  <div class="mobile-menu" id="mobileMenu">
+    <ul>
+      <li><a href="#about" class="mobile-link">About</a></li>
+      <li><a href="#skills" class="mobile-link">Skills</a></li>
+      <li><a href="#projects" class="mobile-link">Projects</a></li>
+      <li><a href="#services" class="mobile-link">Services</a></li>
+      <li><a href="#contact" class="mobile-link">Contact</a></li>
+    </ul>
+  </div>
+
+  <!-- ═══════════════════════════════ HERO ═══════════════════════════════ -->
+  <section class="hero" id="hero">
+    <!-- Animated BG Canvas -->
+    <canvas class="hero-canvas" id="heroCanvas"></canvas>
+
+    <!-- Floating orbs -->
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+
+    <!-- Grid overlay -->
+    <div class="hero-grid"></div>
+
+    <div class="hero-container">
+      <!-- Left: Text -->
+      <div class="hero-text">
+        <div class="hero-badge">
+          <span class="badge-dot"></span>
+          <span>Available for work</span>
+        </div>
+
+        <h1 class="hero-name" id="heroName">
+          <span class="line"><span class="word">Abdelrhman</span></span>
+          <span class="line"><span class="word">Mohamed</span> <span class="word gradient-text">Ali</span></span>
+        </h1>
+
+        <div class="hero-role">
+          <span class="role-prefix">I am a </span>
+          <span class="typewriter" id="typewriter"></span>
+          <span class="cursor-blink">|</span>
+        </div>
+
+        <p class="hero-tagline" id="heroTagline">
+          I build modern web applications<br/>with premium user experiences.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#projects" class="btn-primary" data-magnetic>
+            <span>View Projects</span>
+            <i class="bi bi-arrow-up-right"></i>
+            <div class="btn-shine"></div>
+          </a>
+          <a href="#contact" class="btn-ghost" data-magnetic>
+            <span>Contact Me</span>
+            <i class="bi bi-send"></i>
+          </a>
+        </div>
+
+        <div class="hero-stats">
+          <div class="hero-stat">
+            <span class="stat-num">20+</span>
+            <span class="stat-label">Projects</span>
+          </div>
+          <div class="hero-stat-divider"></div>
+          <div class="hero-stat">
+            <span class="stat-num">3+</span>
+            <span class="stat-label">Years Exp.</span>
+          </div>
+          <div class="hero-stat-divider"></div>
+          <div class="hero-stat">
+            <span class="stat-num">10+</span>
+            <span class="stat-label">Technologies</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: Photo -->
+      <div class="hero-photo-wrap" id="heroPhotoWrap">
+        <div class="photo-glow"></div>
+        <div class="photo-ring photo-ring-1"></div>
+        <div class="photo-ring photo-ring-2"></div>
+        <div class="photo-ring photo-ring-3"></div>
+        <div class="photo-frame" id="photoFrame">
+          <img
+            src="public/images/WhatsApp Image 2026-07-21 at 12.42.28 PM.jpeg"
+            alt="Abdelrhman Mohamed Ali"
+            class="hero-photo"
+            id="heroPhoto"
+          />
+          <div class="photo-overlay"></div>
+          <div class="photo-particles" id="photoParticles"></div>
+        </div>
+        <!-- Floating badges -->
+        <div class="float-badge float-badge-1">
+          <i class="bi bi-code-slash"></i>
+          <span>PHP Dev</span>
+        </div>
+        <div class="float-badge float-badge-2">
+          <i class="bi bi-stars"></i>
+          <span>Full Stack</span>
+        </div>
+        <div class="float-badge float-badge-3">
+          <i class="bi bi-lightning-charge"></i>
+          <span>Fast &amp; Clean</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Scroll indicator -->
+    <div class="scroll-indicator">
+      <div class="scroll-line"></div>
+      <span>Scroll</span>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════ ABOUT ═══════════════════════════════ -->
+  <section class="about" id="about">
+    <div class="section-container">
+      <div class="section-label">
+        <span class="label-line"></span>
+        <span>About Me</span>
+      </div>
+
+      <div class="about-grid">
+        <!-- Left: Big text -->
+        <div class="about-text-col">
+          <h2 class="about-title split-text">
+            Who I Am
+          </h2>
+          <p class="about-desc">
+            I'm <strong>Abdelrhman Mohamed Ali</strong>, a passionate Full Stack PHP Developer focused on building
+            beautiful, performant, and user-centric web applications. I turn complex problems into elegant digital solutions.
+          </p>
+          <p class="about-desc">
+            From responsive front-ends to robust back-end systems, I craft every layer of the stack with care,
+            precision, and a relentless attention to detail.
+          </p>
+
+          <div class="about-highlights">
+            <div class="highlight-item">
+              <i class="bi bi-mortarboard-fill"></i>
+              <div>
+                <strong>Education</strong>
+                <span>Computer Science — Self-taught &amp; Certified</span>
+              </div>
+            </div>
+            <div class="highlight-item">
+              <i class="bi bi-geo-alt-fill"></i>
+              <div>
+                <strong>Location</strong>
+                <span>Egypt — Available Worldwide</span>
+              </div>
+            </div>
+            <div class="highlight-item">
+              <i class="bi bi-translate"></i>
+              <div>
+                <strong>Languages</strong>
+                <span>Arabic (Native) · English (Professional)</span>
+              </div>
+            </div>
+          </div>
+
+          <a href="#contact" class="btn-primary" data-magnetic>
+            <span>Let's Talk</span>
+            <i class="bi bi-arrow-right"></i>
+            <div class="btn-shine"></div>
+          </a>
+        </div>
+
+        <!-- Right: Cards -->
+        <div class="about-cards-col">
+          <div class="about-card glass-card" data-tilt>
+            <div class="card-icon"><i class="bi bi-lightning-charge-fill"></i></div>
+            <h3>Fast Delivery</h3>
+            <p>Projects delivered on time without compromising quality.</p>
+            <div class="card-glow"></div>
+          </div>
+          <div class="about-card glass-card" data-tilt>
+            <div class="card-icon"><i class="bi bi-shield-check-fill"></i></div>
+            <h3>Secure Code</h3>
+            <p>Security-first approach — authentication, validation, protection.</p>
+            <div class="card-glow"></div>
+          </div>
+          <div class="about-card glass-card" data-tilt>
+            <div class="card-icon"><i class="bi bi-phone-fill"></i></div>
+            <h3>Fully Responsive</h3>
+            <p>Pixel-perfect on every device from mobile to large desktop.</p>
+            <div class="card-glow"></div>
+          </div>
+          <div class="about-card glass-card" data-tilt>
+            <div class="card-icon"><i class="bi bi-palette-fill"></i></div>
+            <h3>Premium UI</h3>
+            <p>Modern, clean interfaces inspired by top-tier design systems.</p>
+            <div class="card-glow"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════ SKILLS ═══════════════════════════════ -->
+  <section class="skills" id="skills">
+    <div class="section-container">
+      <div class="section-label">
+        <span class="label-line"></span>
+        <span>Skills &amp; Technologies</span>
+      </div>
+      <h2 class="section-title split-text">My Tech Stack</h2>
+      <p class="section-sub">Technologies I wield to build premium digital experiences</p>
+
+      <!-- Orbit System -->
+      <div class="orbit-system" id="orbitSystem">
+        <div class="orbit-center">
+          <div class="orbit-center-inner">
+            <span>ARM</span>
+            <small>Dev</small>
+          </div>
+        </div>
+
+        <!-- Orbit rings -->
+        <div class="orbit-ring orbit-ring-1">
+          <div class="orbit-planet" style="--angle:0deg"><div class="planet-inner"><i class="bi bi-filetype-html"></i><span>HTML</span></div></div>
+          <div class="orbit-planet" style="--angle:90deg"><div class="planet-inner"><i class="bi bi-filetype-css"></i><span>CSS</span></div></div>
+          <div class="orbit-planet" style="--angle:180deg"><div class="planet-inner"><i class="bi bi-filetype-js"></i><span>JS</span></div></div>
+          <div class="orbit-planet" style="--angle:270deg"><div class="planet-inner"><i class="bi bi-bootstrap-fill"></i><span>Bootstrap</span></div></div>
+        </div>
+
+        <div class="orbit-ring orbit-ring-2">
+          <div class="orbit-planet" style="--angle:45deg"><div class="planet-inner php-planet"><i class="bi bi-filetype-php"></i><span>PHP</span></div></div>
+          <div class="orbit-planet" style="--angle:135deg"><div class="planet-inner"><i class="bi bi-database-fill"></i><span>MySQL</span></div></div>
+          <div class="orbit-planet" style="--angle:225deg"><div class="planet-inner"><i class="bi bi-git"></i><span>Git</span></div></div>
+          <div class="orbit-planet" style="--angle:315deg"><div class="planet-inner"><i class="bi bi-shield-lock-fill"></i><span>Security</span></div></div>
+        </div>
+
+        <div class="orbit-ring orbit-ring-3">
+          <div class="orbit-planet" style="--angle:20deg"><div class="planet-inner"><i class="bi bi-phone-landscape-fill"></i><span>Responsive</span></div></div>
+          <div class="orbit-planet" style="--angle:200deg"><div class="planet-inner"><i class="bi bi-person-badge-fill"></i><span>Auth</span></div></div>
+        </div>
+      </div>
+
+      <!-- Skills Grid Cards -->
+      <div class="skills-grid">
+        <div class="skill-card glass-card" data-skill="HTML">
+          <div class="skill-icon"><i class="bi bi-filetype-html"></i></div>
+          <div class="skill-info">
+            <h4>HTML5</h4>
+            <div class="skill-bar-wrap"><div class="skill-bar" data-pct="95"></div></div>
+          </div>
+          <span class="skill-pct">95%</span>
+        </div>
+        <div class="skill-card glass-card" data-skill="CSS">
+          <div class="skill-icon"><i class="bi bi-filetype-css"></i></div>
+          <div class="skill-info">
+            <h4>CSS3</h4>
+            <div class="skill-bar-wrap"><div class="skill-bar" data-pct="90"></div></div>
+          </div>
+          <span class="skill-pct">90%</span>
+        </div>
+        <div class="skill-card glass-card" data-skill="JS">
+          <div class="skill-icon"><i class="bi bi-filetype-js"></i></div>
+          <div class="skill-info">
+            <h4>JavaScript</h4>
+            <div class="skill-bar-wrap"><div class="skill-bar" data-pct="85"></div></div>
+          </div>
+          <span class="skill-pct">85%</span>
+        </div>
+        <div class="skill-card glass-card" data-skill="PHP">
+          <div class="skill-icon"><i class="bi bi-filetype-php"></i></div>
+          <div class="skill-info">
+            <h4>PHP</h4>
+            <div class="skill-bar-wrap"><div class="skill-bar" data-pct="88"></div></div>
+          </div>
+          <span class="skill-pct">88%</span>
+        </div>
+        <div class="skill-card glass-card" data-skill="MySQL">
+          <div class="skill-icon"><i class="bi bi-database-fill"></i></div>
+          <div class="skill-info">
+            <h4>MySQL</h4>
+            <div class="skill-bar-wrap"><div class="skill-bar" data-pct="82"></div></div>
+          </div>
+          <span class="skill-pct">82%</span>
+        </div>
+        <div class="skill-card glass-card" data-skill="Bootstrap">
+          <div class="skill-icon"><i class="bi bi-bootstrap-fill"></i></div>
+          <div class="skill-info">
+            <h4>Bootstrap</h4>
+            <div class="skill-bar-wrap"><div class="skill-bar" data-pct="92"></div></div>
+          </div>
+          <span class="skill-pct">92%</span>
+        </div>
+        <div class="skill-card glass-card" data-skill="Git">
+          <div class="skill-icon"><i class="bi bi-git"></i></div>
+          <div class="skill-info">
+            <h4>Git &amp; GitHub</h4>
+            <div class="skill-bar-wrap"><div class="skill-bar" data-pct="80"></div></div>
+          </div>
+          <span class="skill-pct">80%</span>
+        </div>
+        <div class="skill-card glass-card" data-skill="Security">
+          <div class="skill-icon"><i class="bi bi-shield-lock-fill"></i></div>
+          <div class="skill-info">
+            <h4>Security</h4>
+            <div class="skill-bar-wrap"><div class="skill-bar" data-pct="78"></div></div>
+          </div>
+          <span class="skill-pct">78%</span>
+        </div>
+        <div class="skill-card glass-card" data-skill="Responsive">
+          <div class="skill-icon"><i class="bi bi-phone-landscape-fill"></i></div>
+          <div class="skill-info">
+            <h4>Responsive Design</h4>
+            <div class="skill-bar-wrap"><div class="skill-bar" data-pct="93"></div></div>
+          </div>
+          <span class="skill-pct">93%</span>
+        </div>
+        <div class="skill-card glass-card" data-skill="Auth">
+          <div class="skill-icon"><i class="bi bi-person-badge-fill"></i></div>
+          <div class="skill-info">
+            <h4>Authentication</h4>
+            <div class="skill-bar-wrap"><div class="skill-bar" data-pct="85"></div></div>
+          </div>
+          <span class="skill-pct">85%</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════ STATS ═══════════════════════════════ -->
+  <section class="stats" id="stats">
+    <div class="stats-bg-noise"></div>
+    <div class="section-container">
+      <div class="stats-grid">
+        <div class="stat-item" data-count="20" data-suffix="+">
+          <div class="stat-circle">
+            <svg viewBox="0 0 100 100"><circle class="track" cx="50" cy="50" r="40"/><circle class="progress" cx="50" cy="50" r="40" data-pct="80"/></svg>
+            <div class="stat-value"><span class="count-num">0</span><span class="stat-suffix">+</span></div>
+          </div>
+          <h3>Projects<br/>Completed</h3>
+        </div>
+        <div class="stat-item" data-count="15" data-suffix="+">
+          <div class="stat-circle">
+            <svg viewBox="0 0 100 100"><circle class="track" cx="50" cy="50" r="40"/><circle class="progress" cx="50" cy="50" r="40" data-pct="60"/></svg>
+            <div class="stat-value"><span class="count-num">0</span><span class="stat-suffix">+</span></div>
+          </div>
+          <h3>Happy<br/>Clients</h3>
+        </div>
+        <div class="stat-item" data-count="50" data-suffix="k+">
+          <div class="stat-circle">
+            <svg viewBox="0 0 100 100"><circle class="track" cx="50" cy="50" r="40"/><circle class="progress" cx="50" cy="50" r="40" data-pct="90"/></svg>
+            <div class="stat-value"><span class="count-num">0</span><span class="stat-suffix">k+</span></div>
+          </div>
+          <h3>Lines of<br/>Code</h3>
+        </div>
+        <div class="stat-item" data-count="10" data-suffix="+">
+          <div class="stat-circle">
+            <svg viewBox="0 0 100 100"><circle class="track" cx="50" cy="50" r="40"/><circle class="progress" cx="50" cy="50" r="40" data-pct="70"/></svg>
+            <div class="stat-value"><span class="count-num">0</span><span class="stat-suffix">+</span></div>
+          </div>
+          <h3>Technologies<br/>Mastered</h3>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════ PROJECTS ═══════════════════════════════ -->
+  <section class="projects" id="projects">
+    <div class="section-container">
+      <div class="section-label">
+        <span class="label-line"></span>
+        <span>Work</span>
+      </div>
+      <h2 class="section-title split-text">Featured Projects</h2>
+      <p class="section-sub">A curated selection of my best work</p>
+    </div>
+
+    <div class="swiper projects-swiper" id="projectsSwiper">
+      <div class="swiper-wrapper">
+
+        <!-- Project 1: 3araby Market -->
+        <div class="swiper-slide project-slide">
+          <div class="project-slide-inner" data-tilt>
+            <div class="project-img-wrap">
+              <img class="project-img" src="https://images.pexels.com/photos/4124939/pexels-photo-4124939.jpeg?auto=compress&cs=tinysrgb&h=650&w=940" alt="3araby Market" loading="lazy" />
+              <div class="project-img-dark"></div>
+              <div class="project-img-sweep"></div>
+              <div class="project-img-glow"></div>
+            </div>
+            <div class="project-info">
+              <div class="project-number">01</div>
+              <div class="project-tags">
+                <span>HTML</span><span>CSS</span><span>JavaScript</span>
+              </div>
+              <h3 class="project-title">3araby Market</h3>
+              <p class="project-desc">A modern supermarket website with a clean shopping experience, responsive design, organized product categories, and an attractive user interface.</p>
+              <div class="project-actions">
+                <a href="https://abdel2233rhman-lang.github.io/3araby-Market/" target="_blank" rel="noopener noreferrer" class="btn-primary btn-sm">
+                  <span>Live Demo</span>
+                  <i class="bi bi-box-arrow-up-right"></i>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project 2: Al Yusr Furniture -->
+        <div class="swiper-slide project-slide">
+          <div class="project-slide-inner" data-tilt>
+            <div class="project-img-wrap">
+              <img class="project-img" src="https://images.pexels.com/photos/7535062/pexels-photo-7535062.jpeg?auto=compress&cs=tinysrgb&h=650&w=940" alt="Al Yusr Furniture" loading="lazy" />
+              <div class="project-img-dark"></div>
+              <div class="project-img-sweep"></div>
+              <div class="project-img-glow"></div>
+            </div>
+            <div class="project-info">
+              <div class="project-number">02</div>
+              <div class="project-tags">
+                <span>HTML</span><span>CSS</span><span>JavaScript</span>
+              </div>
+              <h3 class="project-title">Al Yusr Furniture</h3>
+              <p class="project-desc">A modern furniture showroom website with elegant product presentation, responsive layout, and a premium shopping experience.</p>
+              <div class="project-actions">
+                <a href="https://abdel2233rhman-lang.github.io/-_-/" target="_blank" rel="noopener noreferrer" class="btn-primary btn-sm">
+                  <span>Live Demo</span>
+                  <i class="bi bi-box-arrow-up-right"></i>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project 3: Bakry Website -->
+        <div class="swiper-slide project-slide">
+          <div class="project-slide-inner" data-tilt>
+            <div class="project-img-wrap">
+              <img class="project-img" src="https://images.pexels.com/photos/946310/pexels-photo-946310.jpeg?auto=compress&cs=tinysrgb&h=650&w=940" alt="Bakry Website" loading="lazy" />
+              <div class="project-img-dark"></div>
+              <div class="project-img-sweep"></div>
+              <div class="project-img-glow"></div>
+            </div>
+            <div class="project-info">
+              <div class="project-number">03</div>
+              <div class="project-tags">
+                <span>HTML</span><span>CSS</span><span>JavaScript</span>
+              </div>
+              <h3 class="project-title">Bakry Website</h3>
+              <p class="project-desc">A modern business website featuring responsive layouts, smooth animations, and a clean user experience.</p>
+              <div class="project-actions">
+                <a href="https://abdel2233rhman-lang.github.io/baak/" target="_blank" rel="noopener noreferrer" class="btn-primary btn-sm">
+                  <span>Live Demo</span>
+                  <i class="bi bi-box-arrow-up-right"></i>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project 4: Restaurant Website -->
+        <div class="swiper-slide project-slide">
+          <div class="project-slide-inner" data-tilt>
+            <div class="project-img-wrap">
+              <img class="project-img" src="https://images.pexels.com/photos/28575445/pexels-photo-28575445.jpeg?auto=compress&cs=tinysrgb&h=650&w=940" alt="Restaurant Website" loading="lazy" />
+              <div class="project-img-dark"></div>
+              <div class="project-img-sweep"></div>
+              <div class="project-img-glow"></div>
+            </div>
+            <div class="project-info">
+              <div class="project-number">04</div>
+              <div class="project-tags">
+                <span>HTML</span><span>CSS</span><span>JavaScript</span>
+              </div>
+              <h3 class="project-title">Restaurant Website</h3>
+              <p class="project-desc">A responsive restaurant website with modern UI, menu presentation, smooth navigation, and an elegant design.</p>
+              <div class="project-actions">
+                <a href="https://abdel2233rhman-lang.github.io/final/" target="_blank" rel="noopener noreferrer" class="btn-primary btn-sm">
+                  <span>Live Demo</span>
+                  <i class="bi bi-box-arrow-up-right"></i>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+      <div class="swiper-pagination" id="projectsPagination"></div>
+      <div class="swiper-button-prev project-prev"></div>
+      <div class="swiper-button-next project-next"></div>
+    </div>
+  </section>
+
+
+
+      <!-- Features grid -->
+      <div class="mixo-features">
+        <div class="mixo-feature-card glass-card">
+          <i class="bi bi-phone-fill"></i>
+          <h4>Responsive Website</h4>
+          <p>Pixel-perfect on every device and screen size.</p>
+        </div>
+        <div class="mixo-feature-card glass-card">
+          <i class="bi bi-speedometer2"></i>
+          <h4>Admin Dashboard</h4>
+          <p>Complete control over menus, orders, and analytics.</p>
+        </div>
+        <div class="mixo-feature-card glass-card">
+          <i class="bi bi-shield-lock-fill"></i>
+          <h4>Authentication</h4>
+          <p>Secure login with role-based access control.</p>
+        </div>
+        <div class="mixo-feature-card glass-card">
+          <i class="bi bi-cart-fill"></i>
+          <h4>Shopping Cart</h4>
+          <p>Seamless add-to-cart and checkout experience.</p>
+        </div>
+        <div class="mixo-feature-card glass-card">
+          <i class="bi bi-box-seam-fill"></i>
+          <h4>Orders Management</h4>
+          <p>Real-time order tracking and status updates.</p>
+        </div>
+        <div class="mixo-feature-card glass-card">
+          <i class="bi bi-trophy-fill"></i>
+          <h4>Loyalty System</h4>
+          <p>Points, rewards, and customer retention tools.</p>
+        </div>
+        <div class="mixo-feature-card glass-card">
+          <i class="bi bi-telegram"></i>
+          <h4>Telegram Notifications</h4>
+          <p>Instant order alerts via Telegram bot.</p>
+        </div>
+        <div class="mixo-feature-card glass-card">
+          <i class="bi bi-moon-stars-fill"></i>
+          <h4>Dark Mode</h4>
+          <p>Beautiful dark and light theme with toggle.</p>
+        </div>
+        <div class="mixo-feature-card glass-card">
+          <i class="bi bi-translate"></i>
+          <h4>Language Switching</h4>
+          <p>Full Arabic and English support throughout.</p>
+        </div>
+        <div class="mixo-feature-card glass-card">
+          <i class="bi bi-list-ul"></i>
+          <h4>Dynamic Menu</h4>
+          <p>Live menu management with categories and images.</p>
+        </div>
+        <div class="mixo-feature-card glass-card">
+          <i class="bi bi-search"></i>
+          <h4>Smart Search</h4>
+          <p>Instant search across all menu items.</p>
+        </div>
+        <div class="mixo-feature-card glass-card">
+          <i class="bi bi-stars"></i>
+          <h4>Professional UI</h4>
+          <p>Premium design system tailored for hospitality.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════ TIMELINE ═══════════════════════════════ -->
+  <section class="timeline-section" id="timeline">
+    <div class="section-container">
+      <div class="section-label">
+        <span class="label-line"></span>
+        <span>Journey</span>
+      </div>
+      <h2 class="section-title split-text">My Learning Path</h2>
+
+      <div class="timeline">
+        <div class="timeline-item" data-side="left">
+          <div class="timeline-dot"></div>
+          <div class="timeline-content glass-card">
+            <span class="timeline-year">2021</span>
+            <h3>The Beginning</h3>
+            <p>Started learning HTML &amp; CSS. Built my first static websites. Fell in love with web development.</p>
+          </div>
+        </div>
+        <div class="timeline-item" data-side="right">
+          <div class="timeline-dot"></div>
+          <div class="timeline-content glass-card">
+            <span class="timeline-year">2022</span>
+            <h3>JavaScript &amp; PHP</h3>
+            <p>Learned JavaScript DOM manipulation and started building dynamic apps. Jumped into PHP backend development.</p>
+          </div>
+        </div>
+        <div class="timeline-item" data-side="left">
+          <div class="timeline-dot"></div>
+          <div class="timeline-content glass-card">
+            <span class="timeline-year">2023</span>
+            <h3>Full Stack Projects</h3>
+            <p>Built complete CRUD applications with MySQL. Mastered authentication, security, and Bootstrap framework.</p>
+          </div>
+        </div>
+        <div class="timeline-item" data-side="right">
+          <div class="timeline-dot"></div>
+          <div class="timeline-content glass-card">
+            <span class="timeline-year">2024</span>
+            <h3>MIXO &amp; Beyond</h3>
+            <p>Completed MIXO Cafe System — my most complex project. Integrated Telegram API, loyalty systems, and multi-language support.</p>
+          </div>
+        </div>
+        <div class="timeline-item" data-side="left">
+          <div class="timeline-dot active"></div>
+          <div class="timeline-content glass-card active-card">
+            <span class="timeline-year">2025</span>
+            <h3>Level Up — Now</h3>
+            <p>Expanding into modern JS frameworks, advanced animations, and building premium-tier web applications for clients worldwide.</p>
+            <span class="current-badge"><i class="bi bi-circle-fill"></i> Present</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════ SERVICES ═══════════════════════════════ -->
+  <section class="services" id="services">
+    <div class="section-container">
+      <div class="section-label">
+        <span class="label-line"></span>
+        <span>Services</span>
+      </div>
+      <h2 class="section-title split-text">What I Build</h2>
+      <p class="section-sub">End-to-end solutions for businesses and entrepreneurs</p>
+
+      <div class="services-grid">
+        <div class="service-card glass-card" data-tilt>
+          <div class="service-icon-wrap"><i class="bi bi-globe"></i></div>
+          <h3>Web Development</h3>
+          <p>Custom websites and web apps built with clean, scalable code and premium design.</p>
+          <div class="service-tags"><span>HTML</span><span>CSS</span><span>PHP</span></div>
+          <div class="card-glow"></div>
+        </div>
+        <div class="service-card glass-card" data-tilt>
+          <div class="service-icon-wrap"><i class="bi bi-speedometer2"></i></div>
+          <h3>Admin Dashboards</h3>
+          <p>Powerful control panels with analytics, user management, and real-time data.</p>
+          <div class="service-tags"><span>PHP</span><span>MySQL</span><span>Charts</span></div>
+          <div class="card-glow"></div>
+        </div>
+        <div class="service-card glass-card" data-tilt>
+          <div class="service-icon-wrap"><i class="bi bi-filetype-php"></i></div>
+          <h3>PHP Applications</h3>
+          <p>Robust backend systems with authentication, APIs, and database architecture.</p>
+          <div class="service-tags"><span>PHP</span><span>MySQL</span><span>API</span></div>
+          <div class="card-glow"></div>
+        </div>
+        <div class="service-card glass-card" data-tilt>
+          <div class="service-icon-wrap"><i class="bi bi-bag-fill"></i></div>
+          <h3>E-Commerce</h3>
+          <p>Complete online stores with product management, cart, checkout, and payments.</p>
+          <div class="service-tags"><span>PHP</span><span>MySQL</span><span>JS</span></div>
+          <div class="card-glow"></div>
+        </div>
+        <div class="service-card glass-card" data-tilt>
+          <div class="service-icon-wrap"><i class="bi bi-cup-hot-fill"></i></div>
+          <h3>Restaurant Systems</h3>
+          <p>Digital menus, order management, table booking, and kitchen flow systems.</p>
+          <div class="service-tags"><span>PHP</span><span>Bootstrap</span><span>JS</span></div>
+          <div class="card-glow"></div>
+        </div>
+        <div class="service-card glass-card" data-tilt>
+          <div class="service-icon-wrap"><i class="bi bi-phone-fill"></i></div>
+          <h3>Responsive Websites</h3>
+          <p>Mobile-first designs that look and feel perfect on every device and screen size.</p>
+          <div class="service-tags"><span>CSS3</span><span>Bootstrap</span><span>JS</span></div>
+          <div class="card-glow"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════ TESTIMONIALS ═══════════════════════════════ -->
+  <section class="testimonials" id="testimonials">
+    <div class="section-container">
+      <div class="section-label">
+        <span class="label-line"></span>
+        <span>Testimonials</span>
+      </div>
+      <h2 class="section-title split-text">What Clients Say</h2>
+
+      <div class="swiper testimonials-swiper" id="testimonialsSwiper">
+        <div class="swiper-wrapper">
+          <div class="swiper-slide">
+            <div class="testi-card glass-card">
+              <div class="testi-stars"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i></div>
+              <p class="testi-text">"Abdelrhman delivered an exceptional cafe management system. Every feature was perfectly executed. Highly professional and detail-oriented."</p>
+              <div class="testi-author">
+                <div class="testi-avatar">AM</div>
+                <div>
+                  <strong>Ahmed Mostafa</strong>
+                  <span>MIXO Cafe Owner</span>
+                </div>
+              </div>
+              <div class="testi-quote"><i class="bi bi-quote"></i></div>
+            </div>
+          </div>
+          <div class="swiper-slide">
+            <div class="testi-card glass-card">
+              <div class="testi-stars"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i></div>
+              <p class="testi-text">"The e-commerce platform he built for us exceeded all expectations. Clean code, fast performance, and beautiful design."</p>
+              <div class="testi-author">
+                <div class="testi-avatar">SK</div>
+                <div>
+                  <strong>Sara Khaled</strong>
+                  <span>Online Store Owner</span>
+                </div>
+              </div>
+              <div class="testi-quote"><i class="bi bi-quote"></i></div>
+            </div>
+          </div>
+          <div class="swiper-slide">
+            <div class="testi-card glass-card">
+              <div class="testi-stars"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-half"></i></div>
+              <p class="testi-text">"Fast delivery, responsive design, and a developer who actually listens. Abdelrhman is someone you want on your team."</p>
+              <div class="testi-author">
+                <div class="testi-avatar">MH</div>
+                <div>
+                  <strong>Mohamed Hassan</strong>
+                  <span>Restaurant Manager</span>
+                </div>
+              </div>
+              <div class="testi-quote"><i class="bi bi-quote"></i></div>
+            </div>
+          </div>
+        </div>
+        <div class="swiper-pagination testi-pagination"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════ CONTACT ═══════════════════════════════ -->
+  <section class="contact" id="contact">
+    <div class="section-container">
+      <div class="section-label">
+        <span class="label-line"></span>
+        <span>Contact</span>
+      </div>
+      <h2 class="section-title split-text">Let's Build Together</h2>
+      <p class="section-sub">Have a project in mind? Let's create something exceptional.</p>
+
+      <div class="contact-grid">
+        <!-- Left: Info -->
+        <div class="contact-info">
+          <div class="contact-card glass-card">
+            <a href="mailto:abdelrhmanali@email.com" class="contact-item">
+              <div class="contact-icon"><i class="bi bi-envelope-fill"></i></div>
+              <div>
+                <span class="contact-label">Email</span>
+                <span class="contact-val">abdel2233rhman@email.com</span>
+              </div>
+            </a>
+            <a href="tel:+201031481430" class="contact-item">
+              <div class="contact-icon"><i class="bi bi-telephone-fill"></i></div>
+              <div>
+                <span class="contact-label">Phone</span>
+                <span class="contact-val">+20 1031481430</span>
+              </div>
+
+          <a href="https://wa.me/201031481430" target="_blank" class="contact-item">
+    <div class="contact-icon whatsapp-icon">
+        <i class="bi bi-whatsapp"></i>
+    </div>
+    <div>
+        <span class="contact-label">WhatsApp</span>
+        <span class="contact-val">+20 1031481430</span>
+    </div>
+</a>
+          </div>
+        </div>
+
+        <!-- Right: Form -->
+        <div class="contact-form-wrap">
+          <form class="contact-form glass-card" id="contactForm">
+            <div class="form-group">
+              <input type="text" id="nameInput" placeholder=" " required />
+              <label for="nameInput">Your Name</label>
+              <div class="input-line"></div>
+            </div>
+            <div class="form-group">
+              <input type="email" id="emailInput" placeholder=" " required />
+              <label for="emailInput">Your Email</label>
+              <div class="input-line"></div>
+            </div>
+            <div class="form-group">
+              <input type="text" id="subjectInput" placeholder=" " />
+              <label for="subjectInput">Subject</label>
+              <div class="input-line"></div>
+            </div>
+            <div class="form-group">
+              <textarea id="messageInput" placeholder=" " rows="5" required></textarea>
+              <label for="messageInput">Your Message</label>
+              <div class="input-line"></div>
+            </div>
+            <button type="submit" class="btn-primary btn-full" data-magnetic>
+              <span>Send Message</span>
+              <i class="bi bi-send-fill"></i>
+              <div class="btn-shine"></div>
+            </button>
+            <div class="form-success" id="formSuccess">
+              <i class="bi bi-check-circle-fill"></i>
+              <span>Message sent! I'll get back to you soon.</span>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════ FOOTER ═══════════════════════════════ -->
+  <footer class="footer">
+    <div class="footer-container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <div class="footer-logo">
+            <span class="logo-bracket">&lt;</span>ARM<span class="logo-bracket">/&gt;</span>
+          </div>
+          <p>Building premium web experiences,<br/>one line at a time.</p>
+        </div>
+        <div class="footer-links">
+          <div class="footer-col">
+            <h5>Navigation</h5>
+            <a href="#about">About</a>
+            <a href="#skills">Skills</a>
+            <a href="#projects">Projects</a>
+            <a href="#services">Services</a>
+          </div>
+          <div class="footer-col">
+            <h5>Connect</h5>
+            <a href="mailto:abdelrhmanali@email.com">Email</a>
+            <a href="https://github.com" target="_blank">GitHub</a>
+            <a href="https://linkedin.com" target="_blank">LinkedIn</a>
+            <a href="https://wa.me/201000000000" target="_blank">WhatsApp</a>
+          </div>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2025 Abdelrhman Mohamed Ali. All rights reserved.</span>
+        <span>Built with <i class="bi bi-heart-fill" style="color:#e85d75;"></i> &amp; clean code.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ═══════════════════════════════ SCRIPTS ═══════════════════════════════ -->
+  <!-- GSAP -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <!-- Lenis -->
+  <script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
+  <!-- SplitType -->
+  <script src="https://cdn.jsdelivr.net/npm/split-type@0.3.4/umd/index.min.js"></script>
+  <!-- Swiper -->
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+  <!-- Main JS -->
+  <script src="main.js"></script>
+</body>
+</html>
